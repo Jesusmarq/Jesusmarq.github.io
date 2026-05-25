@@ -1,0 +1,668 @@
+/* ============================================================================
+ *  MODULO: TimelineSection.module.css
+ *  Objetivo: timeline con fondo tecnológico, partículas y tarjetas animadas
+ * ========================================================================== */
+
+
+
+.techTimelineSection {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 24px 130px;
+  background: linear-gradient(180deg, #070d19 0%, #050914 48%, #070d19 100%);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.techBackground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -3;
+}
+
+.techGrid {
+  position: absolute;
+  inset: -20%;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(212, 175, 95, 0.08) 45%, transparent 62%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 90px,
+      rgba(212, 175, 95, 0.055) 91px,
+      transparent 92px
+    );
+  opacity: 0.36;
+  animation: techGridMove 16s linear infinite;
+}
+
+.techScanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(212, 175, 95, 0.12) 50%,
+    transparent 58%,
+    transparent 100%
+  );
+  opacity: 0.42;
+  transform: translateY(-70%);
+  animation: techScan 7s ease-in-out infinite;
+}
+
+.techGlowOne,
+.techGlowTwo,
+.techGlowThree {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  filter: blur(32px);
+  opacity: 0.42;
+  animation: techGlowFloat 9s ease-in-out infinite;
+}
+
+.techGlowOne {
+  top: 8%;
+  left: 8%;
+  background: rgba(212, 175, 95, 0.17);
+}
+
+.techGlowTwo {
+  right: 8%;
+  top: 18%;
+  background: rgba(65, 120, 255, 0.14);
+  animation-delay: -3s;
+}
+
+.techGlowThree {
+  left: 44%;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.08);
+  animation-delay: -5s;
+}
+
+.techOrb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d4af5f;
+  box-shadow: 0 0 22px rgba(212, 175, 95, 0.95);
+  opacity: 0.8;
+}
+
+.techOrbOne {
+  top: 22%;
+  left: 22%;
+  animation: techOrbMoveOne 10s ease-in-out infinite;
+}
+
+.techOrbTwo {
+  right: 18%;
+  top: 38%;
+  animation: techOrbMoveTwo 12s ease-in-out infinite;
+}
+
+.techOrbThree {
+  left: 68%;
+  bottom: 18%;
+  animation: techOrbMoveThree 11s ease-in-out infinite;
+}
+
+.techParticle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(212, 175, 95, 0.82);
+  box-shadow: 0 0 14px rgba(212, 175, 95, 0.8);
+  opacity: 0.55;
+  animation: techParticleBlink 3.5s ease-in-out infinite;
+}
+
+.techParticle1 { top: 14%; left: 12%; animation-delay: 0s; }
+.techParticle2 { top: 24%; left: 34%; animation-delay: .2s; }
+.techParticle3 { top: 16%; left: 61%; animation-delay: .4s; }
+.techParticle4 { top: 30%; left: 81%; animation-delay: .6s; }
+.techParticle5 { top: 46%; left: 16%; animation-delay: .8s; }
+.techParticle6 { top: 52%; left: 42%; animation-delay: 1s; }
+.techParticle7 { top: 64%; left: 76%; animation-delay: 1.2s; }
+.techParticle8 { top: 78%; left: 28%; animation-delay: 1.4s; }
+.techParticle9 { top: 84%; left: 58%; animation-delay: 1.6s; }
+.techParticle10 { top: 70%; left: 88%; animation-delay: 1.8s; }
+.techParticle11 { top: 10%; left: 47%; animation-delay: 2s; }
+.techParticle12 { top: 38%; left: 57%; animation-delay: 2.2s; }
+.techParticle13 { top: 58%; left: 8%; animation-delay: 2.4s; }
+.techParticle14 { top: 88%; left: 12%; animation-delay: 2.6s; }
+.techParticle15 { top: 74%; left: 45%; animation-delay: 2.8s; }
+.techParticle16 { top: 24%; left: 70%; animation-delay: 3s; }
+.techParticle17 { top: 42%; left: 92%; animation-delay: 3.2s; }
+.techParticle18 { top: 92%; left: 82%; animation-delay: 3.4s; }
+.techParticle19 { top: 34%; left: 24%; animation-delay: 3.6s; }
+.techParticle20 { top: 66%; left: 62%; animation-delay: 3.8s; }
+.techParticle21 { top: 18%; left: 90%; animation-delay: 4s; }
+.techParticle22 { top: 86%; left: 70%; animation-delay: 4.2s; }
+
+.techContainer {
+  position: relative;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.techTitleWrap {
+  margin-bottom: 88px;
+}
+
+.techTimelineLayout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 0;
+}
+
+.techRail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.techRailLine {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.techRailLine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(212, 175, 95, 0.95) 35%,
+    rgba(212, 175, 95, 0.12) 65%,
+    transparent 100%
+  );
+  transform-origin: top;
+  animation: techRailEnergy 4.8s ease-in-out infinite;
+}
+
+.techRailPulse {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #d4af5f;
+  box-shadow: 0 0 24px rgba(212, 175, 95, 1);
+  animation: techRailPulseMove 5.5s ease-in-out infinite;
+}
+
+.techItems {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.techTimelineItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  margin-left: -118px;
+}
+
+.techMarkerColumn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 13px;
+}
+
+.techMarker {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: #101827;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.035);
+  z-index: 2;
+}
+
+.techMarker::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 1px solid rgba(212, 175, 95, 0.24);
+  transform: scale(0.7);
+  opacity: 0;
+  animation: techMarkerRing 2.8s ease-in-out infinite;
+}
+
+.techMarkerActive {
+  background: #ffc21a;
+  border-color: rgba(255, 226, 124, 0.9);
+  box-shadow:
+    0 0 0 8px rgba(212, 175, 95, 0.13),
+    0 0 30px rgba(212, 175, 95, 0.95);
+}
+
+.techCard {
+  position: relative;
+  padding: 30px 34px 32px;
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025)),
+    rgba(7, 13, 25, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.techCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 95, 0.75),
+    transparent 34%,
+    rgba(85, 145, 255, 0.28)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.techCardGlow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -120px;
+  top: -150px;
+  border-radius: 999px;
+  background: rgba(212, 175, 95, 0.16);
+  filter: blur(26px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.techCardSweep {
+  position: absolute;
+  inset: -40% -70%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.11) 50%,
+    transparent 56%,
+    transparent 100%
+  );
+  transform: translateX(-35%);
+  animation: techCardSweep 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.techCardCornerOne,
+.techCardCornerTwo {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+}
+
+.techCardCornerOne {
+  top: 14px;
+  right: 14px;
+  border-top: 1px solid rgba(212, 175, 95, 0.55);
+  border-right: 1px solid rgba(212, 175, 95, 0.55);
+}
+
+.techCardCornerTwo {
+  bottom: 14px;
+  left: 14px;
+  border-bottom: 1px solid rgba(212, 175, 95, 0.26);
+  border-left: 1px solid rgba(212, 175, 95, 0.26);
+}
+
+.techMetaRow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.techPeriod {
+  color: #f4c84e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+}
+
+.techRole {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.techItemTitle {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.techDescription {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 22px 0 0;
+  color: rgba(236, 241, 255, 0.68);
+  font-size: clamp(1rem, 1.35vw, 1.28rem);
+  line-height: 1.85;
+  font-weight: 500;
+}
+
+.techHighlights {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.techHighlights li {
+  position: relative;
+  padding-left: 22px;
+  color: rgba(236, 241, 255, 0.7);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.techHighlights li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d4af5f;
+  box-shadow: 0 0 16px rgba(212, 175, 95, 0.8);
+}
+
+@keyframes techGridMove {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0.001deg);
+  }
+
+  100% {
+    transform: translate3d(-84px, -84px, 0) rotate(0.001deg);
+  }
+}
+
+@keyframes techScan {
+  0% {
+    transform: translateY(-80%);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.48;
+  }
+
+  100% {
+    transform: translateY(80%);
+    opacity: 0;
+  }
+}
+
+@keyframes techGlowFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes techOrbMoveOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(120px, 40px, 0);
+  }
+}
+
+@keyframes techOrbMoveTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-90px, 80px, 0);
+  }
+}
+
+@keyframes techOrbMoveThree {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-150px, -40px, 0);
+  }
+}
+
+@keyframes techParticleBlink {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 0.92;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes techRailEnergy {
+  0% {
+    transform: scaleY(0.08);
+    opacity: 0.15;
+  }
+
+  45% {
+    transform: scaleY(0.85);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: scaleY(0.08);
+    opacity: 0.2;
+  }
+}
+
+@keyframes techRailPulseMove {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% - 12px);
+    opacity: 0;
+  }
+}
+
+@keyframes techMarkerRing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes techCardSweep {
+  0%,
+  62% {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(40%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .techTimelineSection {
+    padding: 86px 18px 96px;
+  }
+
+  .techTitleWrap {
+    margin-bottom: 62px;
+  }
+
+  .techTimelineLayout {
+    grid-template-columns: 54px 1fr;
+  }
+
+  .techTimelineItem {
+    grid-template-columns: 54px 1fr;
+    margin-left: -54px;
+  }
+
+  .techItems {
+    gap: 34px;
+  }
+
+  .techCard {
+    padding: 24px 22px 26px;
+    border-radius: 22px;
+  }
+
+  .techItemTitle {
+    font-size: clamp(1.65rem, 8vw, 2.3rem);
+  }
+
+  .techDescription {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .techPeriod {
+    letter-spacing: 0.3em;
+  }
+}
+
+@media (max-width: 560px) {
+  .techTimelineSection {
+    padding-inline: 14px;
+  }
+
+  .techTimelineLayout {
+    grid-template-columns: 34px 1fr;
+  }
+
+  .techTimelineItem {
+    grid-template-columns: 34px 1fr;
+    margin-left: -34px;
+  }
+
+  .techRailPulse {
+    display: none;
+  }
+
+  .techCard {
+    padding: 22px 18px 24px;
+  }
+
+  .techMetaRow {
+    gap: 8px;
+  }
+
+  .techPeriod,
+  .techRole {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techGrid,
+  .techScanline,
+  .techGlowOne,
+  .techGlowTwo,
+  .techGlowThree,
+  .techOrb,
+  .techParticle,
+  .techRailLine::before,
+  .techRailPulse,
+  .techMarker::before,
+  .techCardSweep {
+    animation: none;
+  }
+}
