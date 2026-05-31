@@ -1,13 +1,11 @@
 import { useState } from "react";
-import MainLayout from "./components/layout/MainLayout";
 import Preloader from "./components/Preloader/Preloader";
-import HeroSection from "./sections/Hero/HeroSection";
-import AboutSection from "./sections/About/AboutSection";
-import StackSection from "./sections/Stack/StackSection";
-import ProjectsSection from "./sections/Projects/ProjectsSection";
-import TimelineSection from "./sections/Timeline/TimelineSection";
-import ContactSection from "./sections/Contact/ContactSection";
+import AppRouter from "./routes/AppRouter";
 
+/* ============================================================================
+ *  APP: App.jsx
+ *  Objetivo: controlar preloader inicial y montar el sistema de rutas
+ * ========================================================================== */
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -22,14 +20,7 @@ function App() {
           transition: "opacity 0.7s ease",
         }}
       >
-        <MainLayout>
-          <HeroSection />
-          <AboutSection />
-          <StackSection />
-          <ProjectsSection />
-          <TimelineSection />
-          <ContactSection />
-        </MainLayout>
+        <AppRouter />
       </div>
     </>
   );

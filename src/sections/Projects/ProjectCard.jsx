@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
+
 /* ============================================================================
  *  COMPONENTE: ProjectCard.jsx
- *  Objetivo: tarjeta visual de proyecto con soporte bilingüe
+ *  Objetivo: tarjeta visual de proyecto con navegación interna y enlace público
  * ========================================================================== */
 
 const getTranslatedValue = (value, language) => {
@@ -8,14 +10,15 @@ const getTranslatedValue = (value, language) => {
 
   if (typeof value === "string") return value;
 
-  return value[language] || value.en || "";
+  return value[language] || value.en || value.es || "";
 };
 
 const ProjectCard = ({
   project,
   featured = false,
   language = "en",
-  visitProjectLabel = "Visit Project",
+  detailProjectLabel = "View Details",
+  visitProjectLabel = "Visit Website",
 }) => {
   const {
     category,
@@ -25,11 +28,14 @@ const ProjectCard = ({
     role,
     externalUrl,
     image,
+    slug,
   } = project;
 
   const translatedCategory = getTranslatedValue(category, language);
   const translatedTitle = getTranslatedValue(title, language);
   const translatedDescription = getTranslatedValue(description, language);
+
+  const detailUrl = `/projects/${slug}`;
 
   return (
     <article
@@ -91,18 +97,27 @@ const ProjectCard = ({
           ))}
         </div>
 
-        {externalUrl ? (
-          <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to={detailUrl}
+            aria-label={`${detailProjectLabel}: ${translatedTitle}`}
+            className="inline-flex rounded-full border border-amber-300/25 bg-black/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 transition hover:bg-amber-300/10 focus:outline-none focus:ring-2 focus:ring-amber-300/40"
+          >
+            {detailProjectLabel}
+          </Link>
+
+          {externalUrl ? (
             <a
               href={externalUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex rounded-full border border-amber-300/25 bg-black/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 transition hover:bg-amber-300/10"
+              aria-label={`${visitProjectLabel}: ${translatedTitle}`}
+              className="inline-flex rounded-full border border-white/15 bg-black/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/30"
             >
               {visitProjectLabel}
             </a>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
 
         {role ? (
           <span className="absolute right-5 top-5 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/75 backdrop-blur">

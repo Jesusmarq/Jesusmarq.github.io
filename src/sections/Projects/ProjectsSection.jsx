@@ -6,7 +6,7 @@ import { useLanguage } from "../../context/LanguageContext";
 
 /* ============================================================================
  *  SECCION: ProjectsSection.jsx
- *  Objetivo: sección de proyectos con soporte bilingüe
+ *  Objetivo: sección de proyectos con soporte bilingüe y rutas internas
  * ========================================================================== */
 
 const ProjectsSection = () => {
@@ -39,6 +39,7 @@ const ProjectsSection = () => {
                 project={featuredProject}
                 featured={featuredProject.featured}
                 language={language}
+                detailProjectLabel={content.detailProject}
                 visitProjectLabel={content.visitProject}
               />
             </Reveal>
@@ -53,6 +54,7 @@ const ProjectsSection = () => {
                   project={project}
                   featured={project.featured}
                   language={language}
+                  detailProjectLabel={content.detailProject}
                   visitProjectLabel={content.visitProject}
                 />
               </Reveal>
