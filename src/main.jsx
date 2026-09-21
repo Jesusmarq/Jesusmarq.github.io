@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
+import App from "./portfolio-app";
 import "./styles/globals.css";
-import { LanguageProvider } from "./context/LanguageContext.jsx";
+import { LanguageProvider } from "./context/language-context.jsx";
 
 /* ============================================================================
  *  ENTRYPOINT: main.jsx

@@ -1,11 +1,11 @@
-import oficinaVirtualImage from "../assets/images/OficinaVirtual3.png";
-import ihfesImage from "../assets/images/IHFES.png";
-import consultasMedicasImage from "../assets/images/ConsultasMedicas.png";
-import verificentrosImage from "../assets/images/Verificentros.png";
-import requisicionesImage from "../assets/images/Requisiciones.png";
-import servicioSocialImage from "../assets/images/ServicioSocial.png";
-import siritImage from "../assets/images/SIRIT.png";
-import regexTechImage from "../assets/images/RegexTech.png";
+import oficinaVirtualImage from "../assets/images/oficina-virtual-3.png";
+import ihfesImage from "../assets/images/ihfes-project.png";
+import consultasMedicasImage from "../assets/images/consultas-medicas.png";
+import verificentrosImage from "../assets/images/verificentros-project.png";
+import requisicionesImage from "../assets/images/requisiciones-project.png";
+import servicioSocialImage from "../assets/images/servicio-social.png";
+import siritImage from "../assets/images/sirit-project.png";
+import regexTechImage from "../assets/images/regex-tech.png";
 
 /* ============================================================================
  *  DATA: projects.js
@@ -42,14 +42,81 @@ export const projects = [
       es: "Oficina Virtual",
     },
     description: {
-      en: "Institutional management web system that centralizes requests, service workflows, and document generation with advanced electronic signature.",
-      es: "Sistema web de gestión institucional que centraliza solicitudes, flujos de atención y generación de documentos con firma electrónica avanzada.",
+      en: "A modular web ecosystem that digitizes institutional procedures and processes, integrating request management, internal control, electronic signatures, document handling, reporting, and role-based security.",
+      es: "Ecosistema web modular que digitaliza trámites y procesos institucionales, integrando gestión de solicitudes, control interno, firma electrónica, documentos, reportes y seguridad basada en roles.",
     },
     detailDescription: {
-      en: "Virtual Office is an institutional platform designed to organize internal service requests, automate administrative workflows, and generate official documents with traceability. The project focuses on improving response times, reducing manual work, and keeping information centralized across different operational areas.",
-      es: "Oficina Virtual es una plataforma institucional diseñada para organizar solicitudes internas de servicio, automatizar flujos administrativos y generar documentos oficiales con trazabilidad. El proyecto se enfoca en mejorar tiempos de respuesta, reducir trabajo manual y centralizar la información entre diferentes áreas operativas.",
+      en: "Oficina Virtual is a full-stack institutional platform designed to centralize and digitize administrative, operational, and control processes. Its modular architecture makes it possible to integrate specialized solutions within a single ecosystem while sharing authentication, users, permissions, documents, notifications, and traceability, without compromising the functional independence of each module.",
+      es: "Oficina Virtual es una plataforma institucional full stack que centraliza y digitaliza procesos administrativos, operativos y de control. Su arquitectura modular permite incorporar soluciones especializadas dentro de un mismo ecosistema, compartiendo autenticación, usuarios, permisos, documentos, notificaciones y trazabilidad, sin perder la independencia funcional de cada módulo.",
     },
-    tech: ["React", "Vite", "Node.js", "Sequelize", "PostgreSQL"],
+    detailOverview: {
+      en: [
+        "More than a request management portal, Oficina Virtual operates as an ecosystem of institutional solutions. The platform brings together modules for telecommunications, institutional email, technical assessments, workflows, regulatory management, artificial intelligence tools administration, visitor registration, Research and Development, and other institutional processes.",
+        "Each module operates as a specialized system with its own forms, business rules, tracking numbers, documents, electronic signatures, status monitoring, supporting evidence, notifications, administrative dashboards, analytics, and report generation. Everything is integrated under a unified user experience and a centralized API, with authentication, MFA, role-based permissions, activity logs, and PostgreSQL persistence.",
+      ],
+      es: [
+        "Más que un portal de solicitudes, Oficina Virtual funciona como un ecosistema de soluciones institucionales. La plataforma reúne módulos para telecomunicaciones, correo institucional, dictámenes técnicos, flujos de trabajo, normatividad, administración de herramientas de inteligencia artificial, registro de visitantes e Investigación y Desarrollo, entre otros procesos.",
+        "Cada módulo opera como un sistema especializado con formularios, reglas de negocio, folios, documentos, firma electrónica, seguimiento de estados, evidencias, notificaciones, paneles administrativos, estadísticas y generación de reportes. Todo se integra bajo una misma experiencia de usuario y una API centralizada, con autenticación, MFA, permisos por rol, bitácoras de actividad y persistencia en PostgreSQL.",
+      ],
+    },
+    detailSections: [
+      {
+        id: "internal-control",
+        title: {
+          en: "Internal Control",
+          es: "Control Interno",
+        },
+        paragraphs: {
+          en: [
+            "One of the most robust components integrated into Oficina Virtual is Internal Control, a specialized solution that incorporates the PTAR and PTCI systems. This environment enables the management of risk matrices, controls, improvement actions, assessment forms, responsible personnel, monitoring periods, supporting evidence, and institutional reports.",
+            "Internal Control includes its own user profiles and permissions, supervision by administrative unit, information validation, official document generation, and PDF and Excel report exports. Although it operates within Oficina Virtual, its business rules, data structure, and operational workflows are extensive enough for it to function as an independent system.",
+          ],
+          es: [
+            "Uno de los componentes más robustos incorporados a Oficina Virtual es Control Interno, una solución especializada que integra los sistemas PTAR y PTCI. Este entorno permite administrar matrices de riesgos, controles, acciones de mejora, cédulas, responsables, periodos de seguimiento, evidencias y reportes institucionales.",
+            "Control Interno cuenta con perfiles y permisos propios, supervisión por unidad administrativa, validación de información, generación de documentos oficiales y exportación de reportes en PDF y Excel. Aunque vive dentro de Oficina Virtual, posee reglas de negocio, estructura de datos y flujos operativos suficientemente amplios para funcionar como un sistema independiente.",
+          ],
+        },
+      },
+      {
+        id: "security-integrations",
+        title: {
+          en: "Security and Integrations",
+          es: "Seguridad e integraciones",
+        },
+        paragraphs: {
+          en: [
+            "The platform protects its different capabilities through secure authentication, multi-factor verification, role-based authorization, and specialized profiles for each module. It also incorporates operational traceability, access control for documents and supporting evidence, frontend and backend validations, and centralized activity logging.",
+            "Oficina Virtual integrates with institutional services such as email and payroll information services, while also coordinating file storage, document generation, automated notifications, and verifiable electronic signature processes.",
+          ],
+          es: [
+            "La plataforma protege sus diferentes capacidades mediante autenticación segura, verificación multifactor, autorización basada en roles y perfiles especializados por módulo. También incorpora trazabilidad de operaciones, control de acceso a documentos y evidencias, validaciones tanto en frontend como en backend y bitácoras centralizadas de actividad.",
+            "Oficina Virtual se comunica con servicios institucionales como correo electrónico y consulta de nómina, además de coordinar almacenamiento de archivos, generación documental, notificaciones automáticas y procesos de firma electrónica verificable.",
+          ],
+        },
+      },
+      {
+        id: "contribution",
+        title: {
+          en: "My Contribution",
+          es: "Mi participación",
+        },
+        paragraphs: {
+          en: [
+            "I contributed as a Full Stack Developer to the evolution of Oficina Virtual, from interface and user experience design to the implementation of APIs, business rules, data models, and integrations. My work included building and expanding complete modules, automating processes, generating documents and reports, implementing role-based security, integrating electronic signatures, and maintaining contracts between the frontend and backend.",
+            "The main challenge was scaling a platform used by multiple departments while continuously incorporating new systems and requirements without sacrificing consistency, security, or traceability.",
+          ],
+          es: [
+            "Participé como desarrollador full stack en la evolución de Oficina Virtual, desde el diseño de interfaces y experiencias de usuario hasta la implementación de APIs, reglas de negocio, modelos de datos e integraciones. Mi trabajo incluyó la construcción y ampliación de módulos completos, automatización de procesos, generación de documentos y reportes, seguridad basada en roles, firma electrónica y mantenimiento de los contratos entre frontend y backend.",
+            "El principal reto fue hacer crecer una plataforma utilizada por distintas áreas, incorporando nuevos sistemas y requerimientos sin perder consistencia, seguridad ni trazabilidad.",
+          ],
+        },
+      },
+    ],
+    impactStatement: {
+      en: "One platform, multiple systems: transforming institutional processes into secure, traceable, and scalable digital experiences.",
+      es: "Una plataforma, múltiples sistemas: procesos institucionales convertidos en experiencias digitales seguras, trazables y escalables.",
+    },
+    tech: ["React", "Vite", "Node.js", "Express", "Sequelize", "PostgreSQL"],
     role: "Full Stack",
     featured: true,
     externalUrl: "",

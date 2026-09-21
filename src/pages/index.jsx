@@ -5,6 +5,6 @@ import { lazy } from "react";
  *  Objetivo: centralizar imports lazy de las paginas
  * ========================================================================== */
 
-export const HomePage = lazy(() => import("./HomePage"));
-export const ProjectDetailPage = lazy(() => import("./ProyectDetailPage"));
-export const NotFoundPage = lazy(() => import("./NotFoundPage"));
+export const HomePage = lazy(() => import("./home-page"));
+export const ProjectDetailPage = lazy(() => import("./project-detail-page"));
+export const NotFoundPage = lazy(() => import("./not-found-page"));

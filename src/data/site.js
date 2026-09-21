@@ -52,5 +52,11 @@ export const siteConfig = {
     website: "https://regex-tech.com",
   },
 
+  // Expected paths: /cv/cv-en.pdf and /cv/cv-es.pdf
+  resume: {
+    en: "/cv/cv-en.pdf",
+    es: "/cv/cv-es.pdf",
+  },
+
   name: "JAMT DEV </>",
 };

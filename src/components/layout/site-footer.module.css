@@ -1,0 +1,6 @@
+.link { position:relative; display:inline-flex; color:inherit; transition:color .2s ease,transform .2s ease; }
+.link::after { content:""; position:absolute; right:0; bottom:-.3rem; left:0; height:1px; background:#f3d795; transform:scaleX(0); transform-origin:left; transition:transform .2s ease; }
+.link:hover { color:#f3d795; transform:translateY(-1px); }
+.link:hover::after,.link:focus-visible::after { transform:scaleX(1); }
+.link:focus-visible { outline:2px solid #fbbf24; outline-offset:5px; }
+@media (prefers-reduced-motion:reduce) { .link,.link::after { transition:none; }.link:hover { transform:none; } }

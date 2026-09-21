@@ -1,0 +1,13 @@
+.header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,.09); background: rgba(5,8,22,.88); backdrop-filter: blur(18px); }
+.inner { width: min(1440px,100%); min-height: 76px; margin: auto; padding: 0 clamp(1rem,3vw,2.5rem); display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
+.brand { display: grid; gap: .22rem; padding: 0; border: 0; background: none; color: #f3d795; text-align: left; cursor: pointer; }
+.brand span { font-size: 1rem; font-weight: 800; letter-spacing: .1em; }.brand small { color: rgba(255,255,255,.28); font-size: .48rem; font-weight: 700; letter-spacing: .22em; }
+.navigation { display: flex; align-items: center; gap: clamp(1rem,2.2vw,2rem); }.navigation button { position: relative; padding: .8rem 0; border: 0; background: none; color: rgba(255,255,255,.46); font-size: .65rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: color .25s ease; }
+.navigation button:hover, .navigation .active { color: #fff; }.navigation i { position: absolute; left: 0; right: .2em; bottom: .35rem; height: 1px; background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,.4); }
+.actions { display: flex; align-items: center; gap: .65rem; }.language { display: flex; padding: .2rem; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; }
+.language button { min-width: 34px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: rgba(255,255,255,.38); font-size: .58rem; font-weight: 800; letter-spacing: .1em; cursor: pointer; transition: background-color .18s ease,color .18s ease,opacity .18s ease; }.language .selected { background: rgba(251,191,36,.12); color: #f3d795; }
+.languagePulse { animation: languagePulse .18s ease; }
+@keyframes languagePulse { 50% { opacity:.85; transform:scale(.99); } }
+.contact { min-height: 38px; padding: 0 1rem; border: 1px solid rgba(251,191,36,.24); border-radius: 999px; background: transparent; color: #f3d795; font-size: .6rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.brand:focus-visible,.navigation button:focus-visible,.language button:focus-visible,.contact:focus-visible { outline: 2px solid #fbbf24; outline-offset: 4px; }
+@media (max-width: 1080px) { .navigation { display: none; } .resume { display: none; } } @media (max-width: 560px) { .inner { min-height: 66px; } .brand small, .contact { display: none; } }
